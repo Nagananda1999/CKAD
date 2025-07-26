@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
-  name: mapp-ReplicaSet
+  name: mappreplicaset
   labels:
     app: myapp
-    typr: front-end
+    type: front-end
 spec: 
   template:
     metadata:
       name: mypod
       labels:
-        app: myapp
+        app: front-end
     spec: 
       containers:
       - name: nginx-container
         image: nginx
   replicas: 3
   selector: 
-    matchLabel:
-      type: front-end
+    matchLabels:
+      app: front-end

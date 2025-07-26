@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: httpd-frontend
+  labels:
+    app: myapp
+    type: httpd-frontend
+spec: 
+  template:
+    metadata:
+      name: mypod
+      labels:
+        app: httpd-frontend
+    spec: 
+      containers:
+      - name: httpd
+        image: httpd:2.4-alpine
+  replicas: 3
+  selector: 
+    matchLabels:
+      app: httpd-frontend

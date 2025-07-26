@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: RespourceQuota
+metadata:
+  name: compute
+  namespace: dev
+spec: 
+  hard:
+    requests.cpu: "10"
+    requests.memory: "20Gi"
+    limits.cpu: "20"
+    limits.memory: "40Gi"
