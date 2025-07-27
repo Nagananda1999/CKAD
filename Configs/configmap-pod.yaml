@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: simple-app-2
+  labels:
+    app: simple-app-2
+spec: 
+  containers:
+  - name: ubuntu-sleeper
+    image: simple-app-2
+    ports:
+    - containerPort: 8080
+    #COnfigMap
+    env:
+    - name: VALUE
+      valueFrom: 
+        ConfigMapKeyRef:
+         name: simple-app-conf
+          key: VALUE
+
+
+# k create cm simpleapp \
+#  --from-literal=VALUE=404
+# configmap/simpleapp created
