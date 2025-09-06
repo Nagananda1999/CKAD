@@ -16,7 +16,7 @@ spec:
       valueFrom: 
         ConfigMapKeyRef:
          name: simple-app-conf
-          key: VALUE
+          key: <KEY_NAME>
 
 
 # k create cm simpleapp \
