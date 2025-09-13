@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: simple-webapp
+  labels:
+    app: simple-webapp
+spec: 
+  containers:
+  - name: webapp
+    image: webapp
+    ports:
+    - containerPort: 8080
+  initContainers:
+  - name: log-shipper
+    imagee: busybox
+    command: 'setup-log-shipper.sh'
+    restartpolicyt: Always
